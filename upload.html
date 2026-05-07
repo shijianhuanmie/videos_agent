@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>数字人动作识别系统</title>
+</head>
+<body style="font-family: Arial; text-align:center; margin-top:100px;">
+
+    <h2>🎬 上传视频并启动智能体</h2>
+
+    <!-- 文件选择 -->
+    <input type="file" id="videoFile" accept="video/mp4">
+
+    <br><br>
+
+    <!-- 按钮 -->
+    <button onclick="uploadVideo()" style="padding:10px 20px;">
+        🚀 开始分析
+    </button>
+
+    <p id="status"></p>
+
+    <script>
+        function uploadVideo() {
+            const fileInput = document.getElementById("videoFile");
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("请先选择视频！");
+                return;
+            }
+
+            let formData = new FormData();
+            formData.append("video", file);
+
+            document.getElementById("status").innerText = "上传中...";
+
+            fetch("http://127.0.0.1:5000/upload", {
+                method: "POST",
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("status").innerText = data.message;
+            })
+            .catch(err => {
+                document.getElementById("status").innerText = "❌ 失败";
+                console.error(err);
+            });
+        }
+    </script>
+
+</body>
+</html>
